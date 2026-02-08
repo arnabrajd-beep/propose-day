@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>For You ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 22px;
+            text-align: center;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        h1 {
+            color: #e60073;
+        }
+        
+        p {
+            font-size: 18px;
+            color: #444;
+            min-height: 60px;
+        }
+        
+        button {
+            padding: 12px 26px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+        
+        .yes {
+            background: #ff4d88;
+            color: white;
+        }
+        
+        .no {
+            background: #ddd;
+            color: #333;
+        }
+        
+        #question2 {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <!-- QUESTION 1 -->
+        <div id="question1">
+            <h1>Hey Madam jiii 💖</h1>
+            <p>
+                Kya main aapka <b>5 minute</b> le sakta hoon?
+                <br>Dil se ek baat kehni hai ❤️
+            </p>
+
+            <button class="yes" onclick="showNext()">Haa ❤️</button>
+            <button class="no" id="noBtn">Nhi 🙈</button>
+        </div>
+
+        <!-- QUESTION 2 -->
+        <div id="question2">
+            <h1>Just One More 💕</h1>
+            <p id="typingText"></p>
+
+            <button class="yes" onclick="goNext()">Haan haan haaan 💖</button>
+            <button class="no" onclick="goAngry()">Nhi 😶</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Move NHI button (only Q1)
+        const noBtn = document.getElementById("noBtn");
+        noBtn.addEventListener("mouseenter", () => {
+            noBtn.style.transform =
+                `translate(${Math.random()*80 - 40}px, ${Math.random()*50 - 25}px)`;
+        });
+
+        // Show second question
+        function showNext() {
+            document.getElementById("question1").style.display = "none";
+            document.getElementById("question2").style.display = "block";
+            typeText("Will you be my Valentine? 💘");
+        }
+
+        // Typing animation
+        function typeText(text) {
+            const el = document.getElementById("typingText");
+            el.innerHTML = "";
+            let i = 0;
+            const timer = setInterval(() => {
+                el.innerHTML += text.charAt(i);
+                i++;
+                if (i === text.length) clearInterval(timer);
+            }, 80);
+        }
+
+        // 👉 REDIRECT TO 1.html
+        function goNext() {
+            window.location.href = "1.html";
+        }
+
+        // Optional angry page
+        function goAngry() {
+            window.location.href = "angry.html";
+        }
+    </script>
+
+</body>
+
+</html>

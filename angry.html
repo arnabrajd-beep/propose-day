@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Really? 😤</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff6a6a, #ffb3b3);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .box {
+            background: white;
+            padding: 35px;
+            border-radius: 22px;
+            text-align: center;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #cc0000;
+        }
+        
+        p {
+            font-size: 18px;
+            color: #444;
+            margin: 15px 0;
+        }
+        
+        button {
+            padding: 12px 26px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .sorry {
+            background: #ff9aa2;
+            color: white;
+        }
+        
+        .yes {
+            background: #ff4d88;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h1>Mai gussa hoon 😤</h1>
+
+        <p>
+            Valentine ke liye <strong>Nhi</strong> bol diya?
+            <br>Ab mana logi na mujhe? 😠❤️
+        </p>
+
+        <div>
+            <button class="sorry" onclick="goBack()">Sorry na 😔</button>
+            <button class="yes" onclick="goBack()">I will be your Valentine 💖</button>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>
